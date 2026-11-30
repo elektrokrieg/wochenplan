@@ -1144,40 +1144,16 @@
       "bez": "Jean Paul Schule Austausch Türsprechstelle"
     },
     {
-      "nr": "747",
-      "bez": "Polizei H3 USV Verschattung"
-    },
-    {
-      "nr": "752",
-      "bez": "Themar Sporthalle Instandsetzung Notlicht"
-    },
-    {
       "nr": "757",
       "bez": "Jüchsen Kulturhaus Meldertausch"
-    },
-    {
-      "nr": "796",
-      "bez": "MGN Lebenshilfe Barbarastraße RM nachrüsten"
     },
     {
       "nr": "800",
       "bez": "MGN Jerusalemer Straße 22 RWA Motor"
     },
     {
-      "nr": "801",
-      "bez": "Hausen RPH TH21/22 RM RWA"
-    },
-    {
       "nr": "809",
       "bez": "Obermaßfeld Sporthalle Sibel und BMA"
-    },
-    {
-      "nr": "817",
-      "bez": "Heldburg Regelschule Akkus Notlicht"
-    },
-    {
-      "nr": "831",
-      "bez": "Metzels Pension Austausch BMA"
     },
     {
       "nr": "838",
@@ -1188,64 +1164,20 @@
       "bez": "Polizei H3 KNX-Steuerung + BMA"
     },
     {
-      "nr": "846",
-      "bez": "Kaltensundheim Gymnasium Signalgeber BMA"
-    },
-    {
-      "nr": "849",
-      "bez": "Apfelstädt AWO Meldertausch"
-    },
-    {
       "nr": "851",
       "bez": "MGN Hallenbad Meldertausch"
-    },
-    {
-      "nr": "855",
-      "bez": "Brotterode Grundschule Akku ELA"
-    },
-    {
-      "nr": "860",
-      "bez": "Suhl Kita Waldstörche Meldertausch"
     },
     {
       "nr": "862",
       "bez": "Wernshausen Sporthalle Mängelbeseitigung BMA"
     },
     {
-      "nr": "865",
-      "bez": "MGN Polizei H1 Akkus Sibel"
-    },
-    {
-      "nr": "871",
-      "bez": "MGN Volkshaus BMA"
-    },
-    {
       "nr": "880",
       "bez": "MGN Ev Gymnasium Sonnenschutz"
     },
     {
-      "nr": "883",
-      "bez": "MGN Haus Lebenswert Akkutausch RWA"
-    },
-    {
       "nr": "886",
       "bez": "Breitungen Geschwister Scholl Ring 12 SAT Anlage"
-    },
-    {
-      "nr": "887",
-      "bez": "Suhl Behördenzentrum Haus 2 Melder in Störung"
-    },
-    {
-      "nr": "891",
-      "bez": "MGN RS Kiliansberg Außenuhr"
-    },
-    {
-      "nr": "894",
-      "bez": "Dreißigacker MAPAL Meldertausch"
-    },
-    {
-      "nr": "898",
-      "bez": "Mgn Ev Gym Meldertausch"
     },
     {
       "nr": "907",
@@ -1258,6 +1190,54 @@
     {
       "nr": "TÜV",
       "bez": "TÜV"
+    },
+    {
+      "nr": "852",
+      "bez": "Bad Salzungen Str. der Einheit 13 Rep. RWA"
+    },
+    {
+      "nr": "918",
+      "bez": "Henneberg Schule Sprechanlage"
+    },
+    {
+      "nr": "922",
+      "bez": "Kaltensundheim Rhöngymnasium Sprechanlage"
+    },
+    {
+      "nr": "924",
+      "bez": "Nürnberg GBHM EOL-Abschlussmodul"
+    },
+    {
+      "nr": "928",
+      "bez": "Zella-Mehlis Gymnasium Rep. RS Tür, Inst. elektr. Türöffner"
+    },
+    {
+      "nr": "935",
+      "bez": "Meiningen Stadtwerke Bürogebäude Rauchschalter GEZE"
+    },
+    {
+      "nr": "941",
+      "bez": "Schweinfurt Walter von der Vogelweide Akkutausch RWA"
+    },
+    {
+      "nr": "942",
+      "bez": "Meiningen Ludwig Chronegk Schule Rep. Türfeststellanlage"
+    },
+    {
+      "nr": "944",
+      "bez": "Meiningen Haus Bernhard Batterietausch ELA"
+    },
+    {
+      "nr": "946",
+      "bez": "Herpf Grundschule Türalarm Set"
+    },
+    {
+      "nr": "948",
+      "bez": "Steinbach Hallenberg GTS Beleuchtung Vordach"
+    },
+    {
+      "nr": "949",
+      "bez": "Exdorf Kulturhaus Adapter Schlüsseldepot"
     }
   ]
 }
