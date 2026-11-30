@@ -1292,7 +1292,7 @@ function buildProjSelect(ma, d, s, key, val, disabled) {
       + `<option value="">── ändern ──</option>`
       + `<option value="__FREITEXT__">&#9998; Freitext eingeben...</option>`
       + `<option value="__DELETE__" style="color:#C62828;font-weight:700">✕ Löschen</option>`
-      + `${opts}</select>`
+      + `</select>`
       + `</div>`;
   }
   const disAttr = disabled ? 'disabled' : '';
@@ -1301,8 +1301,11 @@ function buildProjSelect(ma, d, s, key, val, disabled) {
     + ` data-key="${escHtml(key)}" data-ma="${maEnc}" data-d="${d}" data-s="${s}"`
     + ` onchange="onProjChange(this)">`
     + `<option value=""></option>`
-    + (!disabled ? `<option value="__FREITEXT__">&#9998; Freitext eingeben...</option>` : '')
-    + `${opts}</select>`
+    + (!disabled ? `<option value="__FREITEXT__">&#9998; Freitext eingeben…</option>` : '')
+    + (!disabled ? `<option value="__WARTUNG__">🔧 Wartung</option>` : '')
+    + (!disabled ? `<option value="__AUF_STARK__">🏗️ Auftrag Starkstrom</option>` : '')
+    + (!disabled ? `<option value="__AUF_SCHW__">⚡ Auftrag Schwachstrom</option>` : '')
+    + `</select>`
     + `</div>`;
 }
 
