@@ -1827,13 +1827,16 @@ function sortWK(arr) {
     return sA.localeCompare(sB, 'de');
   });
 }
+function wkSlugify(s){return (s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
+function wkSlug(ort,name){return wkSlugify(ort)+'-'+wkSlugify(name);}
+
 function addWartungskunde() {
   const nr   = document.getElementById('newWKNr').value.trim();
   const name = document.getElementById('newWKName').value.trim();
   const ort  = (document.getElementById('newWKOrt')||{value:''}).value.trim();
   if (!name) return;
   if (!STAMM.wartungskunden) STAMM.wartungskunden = [];
-  STAMM.wartungskunden.push({nr:nr||'-', name, ort});
+  STAMM.wartungskunden.push({nr:nr||'-', name, ort, slug:wkSlug(ort,name)});
   document.getElementById('newWKNr').value='';
   document.getElementById('newWKName').value='';
   try{document.getElementById('newWKOrt').value='';}catch(e){}
@@ -1864,7 +1867,7 @@ async function importWartungskunden(input) {
       const name = (parts[1]||'').trim().replace(/^["']|["']$/g,'');
       const ort  = (parts[2]||'').trim().replace(/^["']|["']$/g,'');
       if (name && name.toLowerCase()!=='name' && name.toLowerCase()!=='kundenname') {
-        STAMM.wartungskunden.push({nr:nr||'-', name, ort}); count++;
+        STAMM.wartungskunden.push({nr:nr||'-', name, ort, slug:wkSlug(ort,name)}); count++;
       }
     }
     STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator();
@@ -1893,7 +1896,7 @@ async function importWartungskunden(input) {
       const name= String(row[1]||'').trim();
       const ort = String(row[2]||'').trim();
       if (name && name.toLowerCase()!=='name' && name.toLowerCase()!=='kundenname') {
-        STAMM.wartungskunden.push({nr:nr||'-', name, ort}); count++;
+        STAMM.wartungskunden.push({nr:nr||'-', name, ort, slug:wkSlug(ort,name)}); count++;
       }
     }
     STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator();
@@ -2573,9 +2576,75 @@ async function waehleWartungskunde(name, ort) {
   _waehleWartungskundeEintragen(key, ma, d, s, val);
 }
 
+// Schreibt den MA-Namen in vorgemerkt.json der Wartungsübersicht
+async function syncVorgemerkt(key, ma, kundeName, ortName) {
+  try {
+    var wartCfg = null;
+    try { wartCfg = JSON.parse(localStorage.getItem('wart_gh_config_v1')); } catch(e) {}
+    if (!wartCfg || !wartCfg.owner || !wartCfg.repo || !wartCfg.token) return;
+
+    var parts = key.split('-');
+    var jahr = parseInt(parts[1]) || new Date().getFullYear();
+    var kwStr = (parts[2]||'').replace('KW','');
+    var kw = parseInt(kwStr) || 1;
+    var qi = kw <= 13 ? 0 : kw <= 26 ? 1 : kw <= 39 ? 2 : 3;
+
+    var wkEntry = (STAMM.wartungskunden||[]).find(function(k){
+      return k.name === kundeName && (!ortName || k.ort === ortName);
+    });
+    var slug = wkEntry && wkEntry.slug ? wkEntry.slug : wkSlug(ortName||'', kundeName||'');
+    if (!slug) return;
+
+    var branch = wartCfg.branch || 'main';
+    var apiBase = `https://api.github.com/repos/${wartCfg.owner}/${wartCfg.repo}/contents/`;
+    var path = 'wartung/vorgemerkt.json';
+    var headers = {
+      'Authorization': 'token '+wartCfg.token,
+      'Content-Type': 'application/json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'Accept': 'application/vnd.github+json'
+    };
+
+    var r = await fetch(apiBase + path + '?ref=' + encodeURIComponent(branch) + '&t=' + Date.now(), {headers});
+    var vorgemerkt = {}, sha = null;
+    if (r.ok) {
+      var d2 = await r.json();
+      sha = d2.sha;
+      try { vorgemerkt = JSON.parse(decodeURIComponent(escape(atob(d2.content.replace(/\n/g,''))))); } catch(e) {}
+    }
+
+    if (!vorgemerkt[String(jahr)]) vorgemerkt[String(jahr)] = {};
+    if (!vorgemerkt[String(jahr)][String(qi)]) vorgemerkt[String(jahr)][String(qi)] = {};
+    if (ma) {
+      vorgemerkt[String(jahr)][String(qi)][slug] = ma;
+    } else {
+      delete vorgemerkt[String(jahr)][String(qi)][slug];
+    }
+
+    var body = {
+      message: 'Vormerken – ' + slug + ' (Wochenplan)',
+      content: btoa(unescape(encodeURIComponent(JSON.stringify(vorgemerkt)))),
+      branch: branch
+    };
+    if (sha) body.sha = sha;
+    await fetch(apiBase + path, {method:'PUT', headers, body: JSON.stringify(body)});
+  } catch(e) {
+    console.warn('syncVorgemerkt fehlgeschlagen:', e);
+  }
+}
+
 function _waehleWartungskundeEintragen(key, ma, d, s, val) {
   if (!WP_DATA[key]) WP_DATA[key] = {};
   WP_DATA[key][`${ma}-${d}-${s}`] = val;
+
+  // Wartungsübersicht syncen
+  if (val && (val === 'Wartung' || val.startsWith('Wartung – '))) {
+    var rest = val.replace(/^Wartung\s*–\s*/,'');
+    var dashIdx = rest.indexOf(' – ');
+    var kundeName = dashIdx >= 0 ? rest.slice(dashIdx + 3) : rest;
+    var ortName   = dashIdx >= 0 ? rest.slice(0, dashIdx) : '';
+    syncVorgemerkt(key, ma, kundeName, ortName).catch(function(){});
+  }
 
   // Zelle aktualisieren
   const allTd = document.querySelectorAll('td.td-proj');
