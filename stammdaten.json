@@ -29,296 +29,6 @@
     "Allgemein",
     "Termine"
   ],
-  "projekte": [
-    {
-      "nr": "1",
-      "bez": "Stadion Meiningen"
-    },
-    {
-      "nr": "2",
-      "bez": "Walldorf Turnhalle"
-    },
-    {
-      "nr": "3",
-      "bez": "Walldorf Stadtservice"
-    },
-    {
-      "nr": "4",
-      "bez": "Henneberg Beleuchtung"
-    },
-    {
-      "nr": "5",
-      "bez": "BG Lengfurt"
-    },
-    {
-      "nr": "6",
-      "bez": "Walldorf Technikgebäude"
-    },
-    {
-      "nr": "8",
-      "bez": "Nüdlingen"
-    },
-    {
-      "nr": "9",
-      "bez": "G&S Meiningen"
-    },
-    {
-      "nr": "10",
-      "bez": "Landratsamt Haus 3 SI Bel."
-    },
-    {
-      "nr": "11",
-      "bez": "Meiningen Henfling WC + UV"
-    },
-    {
-      "nr": "13",
-      "bez": "BBZ Mgn Schranke"
-    },
-    {
-      "nr": "14",
-      "bez": "BBZ Meiningen"
-    },
-    {
-      "nr": "15",
-      "bez": "Schleusingen AWO"
-    },
-    {
-      "nr": "16",
-      "bez": "Unsleben KITA"
-    },
-    {
-      "nr": "17",
-      "bez": "Zella Mehlis GYM"
-    },
-    {
-      "nr": "18",
-      "bez": "SBBZ Zella Mehlis"
-    },
-    {
-      "nr": "20",
-      "bez": "BMA Kläranlage MGN"
-    },
-    {
-      "nr": "21",
-      "bez": "Volkshaus"
-    },
-    {
-      "nr": "22",
-      "bez": "AWO Meiningen"
-    },
-    {
-      "nr": "23",
-      "bez": "Blutlabor"
-    },
-    {
-      "nr": "24",
-      "bez": "TH Obermaßfeld BMA SI"
-    },
-    {
-      "nr": "25",
-      "bez": "RPH"
-    },
-    {
-      "nr": "163",
-      "bez": "Unsleben"
-    },
-    {
-      "nr": "455",
-      "bez": "Lengfurt BGHM TÜV Mängel"
-    },
-    {
-      "nr": "AZA",
-      "bez": "Arbeitszeitausgleich"
-    },
-    {
-      "nr": "E-Check",
-      "bez": "E-Check"
-    },
-    {
-      "nr": "Elkom 1",
-      "bez": "Sparkasse"
-    },
-    {
-      "nr": "Intern",
-      "bez": "Intern"
-    },
-    {
-      "nr": "Klinikum",
-      "bez": "Klinikum"
-    },
-    {
-      "nr": "Krank",
-      "bez": "Krank"
-    },
-    {
-      "nr": "Lengfurt",
-      "bez": "Lengfurt"
-    },
-    {
-      "nr": "P2025-103",
-      "bez": "SM Gym Tausch Beleuchtung"
-    },
-    {
-      "nr": "Schulung",
-      "bez": "Schulung"
-    },
-    {
-      "nr": "SWSZ HV",
-      "bez": "SWSZ HV"
-    },
-    {
-      "nr": "Urlaub",
-      "bez": "Urlaub"
-    },
-    {
-      "nr": "Wartung",
-      "bez": "Wartung"
-    },
-    {
-      "nr": "TÜV",
-      "bez": "TÜV"
-    },
-    {
-      "nr": "GSM",
-      "bez": "Umrüstung Wählgerät"
-    },
-    {
-      "nr": "555",
-      "bez": "Jean Paul Schule Austausch Türsprechstelle"
-    },
-    {
-      "nr": "747",
-      "bez": "Polizei H3 USV Verschattung"
-    },
-    {
-      "nr": "752",
-      "bez": "Themar Sporthalle Instandsetzung Notlicht"
-    },
-    {
-      "nr": "757",
-      "bez": "Jüchsen Kulturhaus Meldertausch"
-    },
-    {
-      "nr": "796",
-      "bez": "MGN Lebenshilfe Barbarastraße RM nachrüsten"
-    },
-    {
-      "nr": "800",
-      "bez": "MGN Jerusalemer Straße 22 RWA Motor"
-    },
-    {
-      "nr": "801",
-      "bez": "Hausen RPH TH21/22 RM RWA"
-    },
-    {
-      "nr": "809",
-      "bez": "Obermaßfeld Sporthalle Sibel und BMA"
-    },
-    {
-      "nr": "817",
-      "bez": "Heldburg Regelschule Akkus Notlicht"
-    },
-    {
-      "nr": "838",
-      "bez": "Zwenkau Alloheim Umstellung LED-Beleuchtung"
-    },
-    {
-      "nr": "841",
-      "bez": "Polizei H3 KNX-Steuerung + BMA"
-    },
-    {
-      "nr": "846",
-      "bez": "Kaltensundheim Gymnasium Signalgeber BMA"
-    },
-    {
-      "nr": "849",
-      "bez": "Apfelstädt AWO Meldertausch"
-    },
-    {
-      "nr": "851",
-      "bez": "MGN Hallenbad Meldertausch"
-    },
-    {
-      "nr": "831",
-      "bez": "Metzels Pension Austausch BMA"
-    },
-    {
-      "nr": "855",
-      "bez": "Brotterode Grundschule Akku ELA"
-    },
-    {
-      "nr": "860",
-      "bez": "Suhl Kita Waldstörche Meldertausch"
-    },
-    {
-      "nr": "862",
-      "bez": "Wernshausen Sporthalle Mängelbeseitigung BMA"
-    },
-    {
-      "nr": "865",
-      "bez": "MGN Polizei H1 Akkus Sibel"
-    },
-    {
-      "nr": "880",
-      "bez": "MGN Ev Gymnasium Sonnenschutz"
-    },
-    {
-      "nr": "883",
-      "bez": "MGN Haus Lebenswert Akkutausch RWA"
-    },
-    {
-      "nr": "886",
-      "bez": "Breitungen Geschwister Scholl Ring 12 SAT Anlage"
-    },
-    {
-      "nr": "887",
-      "bez": "Suhl Behördenzentrum Haus 2 Melder in Störung"
-    },
-    {
-      "nr": "891",
-      "bez": "MGN RS Kiliansberg Außenuhr"
-    },
-    {
-      "nr": "894",
-      "bez": "Dreißigacker MAPAL Meldertausch"
-    },
-    {
-      "nr": "871",
-      "bez": "MGN Volkshaus BMA"
-    },
-    {
-      "nr": "898",
-      "bez": "Mgn Ev Gym Meldertausch"
-    },
-    {
-      "nr": "Firma",
-      "bez": "Firma"
-    },
-    {
-      "nr": "907",
-      "bez": "Bad Tabarz Pflegeheim Akkus Notlicht"
-    },
-    {
-      "nr": "fehlend",
-      "bez": "nicht im Unternehmen"
-    },
-    {
-      "nr": "Frei",
-      "bez": "Arbeitszeitausgleich"
-    },
-    {
-      "nr": "933",
-      "bez": "Wiemer Messung + PV"
-    },
-    {
-      "nr": "Rep.",
-      "bez": "Reparaturen"
-    },
-    {
-      "nr": "8??",
-      "bez": "Bad Langensalza"
-    }
-  ],
   "wartungskunden": [
     {
       "nr": "W1",
@@ -1284,6 +994,270 @@
       "nr": "W193",
       "name": "Alloheim Senioren-Residenz \"Zwenkau\"",
       "ort": "Zwenkau"
+    }
+  ],
+  "auftraegeStark": [
+    {
+      "nr": "1",
+      "bez": "Stadion Meiningen"
+    },
+    {
+      "nr": "2",
+      "bez": "Walldorf Turnhalle"
+    },
+    {
+      "nr": "3",
+      "bez": "Walldorf Stadtservice"
+    },
+    {
+      "nr": "4",
+      "bez": "Henneberg Beleuchtung"
+    },
+    {
+      "nr": "5",
+      "bez": "BG Lengfurt"
+    },
+    {
+      "nr": "6",
+      "bez": "Walldorf Technikgebäude"
+    },
+    {
+      "nr": "8",
+      "bez": "Nüdlingen"
+    },
+    {
+      "nr": "9",
+      "bez": "G&S Meiningen"
+    },
+    {
+      "nr": "10",
+      "bez": "Landratsamt Haus 3 SI Bel."
+    },
+    {
+      "nr": "11",
+      "bez": "Meiningen Henfling WC + UV"
+    },
+    {
+      "nr": "13",
+      "bez": "BBZ Mgn Schranke"
+    },
+    {
+      "nr": "14",
+      "bez": "BBZ Meiningen"
+    },
+    {
+      "nr": "15",
+      "bez": "Schleusingen AWO"
+    },
+    {
+      "nr": "16",
+      "bez": "Unsleben KITA"
+    },
+    {
+      "nr": "17",
+      "bez": "Zella Mehlis GYM"
+    },
+    {
+      "nr": "18",
+      "bez": "SBBZ Zella Mehlis"
+    },
+    {
+      "nr": "20",
+      "bez": "BMA Kläranlage MGN"
+    },
+    {
+      "nr": "21",
+      "bez": "Volkshaus"
+    },
+    {
+      "nr": "22",
+      "bez": "AWO Meiningen"
+    },
+    {
+      "nr": "23",
+      "bez": "Blutlabor"
+    },
+    {
+      "nr": "24",
+      "bez": "TH Obermaßfeld BMA SI"
+    },
+    {
+      "nr": "25",
+      "bez": "RPH"
+    },
+    {
+      "nr": "163",
+      "bez": "Unsleben"
+    },
+    {
+      "nr": "E-Check",
+      "bez": "E-Check"
+    },
+    {
+      "nr": "Elkom 1",
+      "bez": "Sparkasse"
+    },
+    {
+      "nr": "Klinikum",
+      "bez": "Klinikum"
+    },
+    {
+      "nr": "Lengfurt",
+      "bez": "Lengfurt"
+    },
+    {
+      "nr": "P2025-103",
+      "bez": "SM Gym Tausch Beleuchtung"
+    },
+    {
+      "nr": "SWSZ HV",
+      "bez": "SWSZ HV"
+    },
+    {
+      "nr": "Firma",
+      "bez": "Firma"
+    },
+    {
+      "nr": "fehlend",
+      "bez": "nicht im Unternehmen"
+    },
+    {
+      "nr": "Rep.",
+      "bez": "Reparaturen"
+    },
+    {
+      "nr": "8??",
+      "bez": "Bad Langensalza"
+    },
+    {
+      "nr": "933",
+      "bez": "Wiemer Messung + PV"
+    }
+  ],
+  "auftraegeSchw": [
+    {
+      "nr": "455",
+      "bez": "Lengfurt BGHM TÜV Mängel"
+    },
+    {
+      "nr": "555",
+      "bez": "Jean Paul Schule Austausch Türsprechstelle"
+    },
+    {
+      "nr": "747",
+      "bez": "Polizei H3 USV Verschattung"
+    },
+    {
+      "nr": "752",
+      "bez": "Themar Sporthalle Instandsetzung Notlicht"
+    },
+    {
+      "nr": "757",
+      "bez": "Jüchsen Kulturhaus Meldertausch"
+    },
+    {
+      "nr": "796",
+      "bez": "MGN Lebenshilfe Barbarastraße RM nachrüsten"
+    },
+    {
+      "nr": "800",
+      "bez": "MGN Jerusalemer Straße 22 RWA Motor"
+    },
+    {
+      "nr": "801",
+      "bez": "Hausen RPH TH21/22 RM RWA"
+    },
+    {
+      "nr": "809",
+      "bez": "Obermaßfeld Sporthalle Sibel und BMA"
+    },
+    {
+      "nr": "817",
+      "bez": "Heldburg Regelschule Akkus Notlicht"
+    },
+    {
+      "nr": "831",
+      "bez": "Metzels Pension Austausch BMA"
+    },
+    {
+      "nr": "838",
+      "bez": "Zwenkau Alloheim Umstellung LED-Beleuchtung"
+    },
+    {
+      "nr": "841",
+      "bez": "Polizei H3 KNX-Steuerung + BMA"
+    },
+    {
+      "nr": "846",
+      "bez": "Kaltensundheim Gymnasium Signalgeber BMA"
+    },
+    {
+      "nr": "849",
+      "bez": "Apfelstädt AWO Meldertausch"
+    },
+    {
+      "nr": "851",
+      "bez": "MGN Hallenbad Meldertausch"
+    },
+    {
+      "nr": "855",
+      "bez": "Brotterode Grundschule Akku ELA"
+    },
+    {
+      "nr": "860",
+      "bez": "Suhl Kita Waldstörche Meldertausch"
+    },
+    {
+      "nr": "862",
+      "bez": "Wernshausen Sporthalle Mängelbeseitigung BMA"
+    },
+    {
+      "nr": "865",
+      "bez": "MGN Polizei H1 Akkus Sibel"
+    },
+    {
+      "nr": "871",
+      "bez": "MGN Volkshaus BMA"
+    },
+    {
+      "nr": "880",
+      "bez": "MGN Ev Gymnasium Sonnenschutz"
+    },
+    {
+      "nr": "883",
+      "bez": "MGN Haus Lebenswert Akkutausch RWA"
+    },
+    {
+      "nr": "886",
+      "bez": "Breitungen Geschwister Scholl Ring 12 SAT Anlage"
+    },
+    {
+      "nr": "887",
+      "bez": "Suhl Behördenzentrum Haus 2 Melder in Störung"
+    },
+    {
+      "nr": "891",
+      "bez": "MGN RS Kiliansberg Außenuhr"
+    },
+    {
+      "nr": "894",
+      "bez": "Dreißigacker MAPAL Meldertausch"
+    },
+    {
+      "nr": "898",
+      "bez": "Mgn Ev Gym Meldertausch"
+    },
+    {
+      "nr": "907",
+      "bez": "Bad Tabarz Pflegeheim Akkus Notlicht"
+    },
+    {
+      "nr": "GSM",
+      "bez": "Umrüstung Wählgerät"
+    },
+    {
+      "nr": "TÜV",
+      "bez": "TÜV"
     }
   ]
 }
