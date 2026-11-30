@@ -35,7 +35,7 @@
   --shadow-md: 0 2px 12px rgba(0,0,0,0.18);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(--gray-900); font-size: 13px; }
+body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(--gray-900); font-size: 13px; -webkit-text-size-adjust: 100%; }
 
 /* ── Header ── */
 .app-header {
@@ -290,6 +290,46 @@ body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(-
 }
 .save-stamm-btn:hover { opacity: .9; }
 
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .app-header { padding: 8px 10px; gap: 8px; }
+  .app-header h1 { font-size: 14px; }
+  .sync-btn { padding: 5px 8px; font-size: 11px; }
+  .tabs { padding: 0 2px; }
+  .tab-btn { padding: 7px 10px; font-size: 12px; }
+  .controls { padding: 6px 8px; gap: 6px; top: 40px; }
+  .stamm-container { padding: 8px; }
+  .stamm-header { font-size: 12px; padding: 7px 10px; }
+  .add-row { flex-wrap: wrap; }
+  .add-row input { min-width: 0; }
+  .auftrag-move-btn { width: 32px; height: 32px; font-size: 16px; }
+  /* Wochenplan scrollbar hint */
+  .wp-container::after {
+    content: '← scrollbar →';
+    display: block; text-align: center; font-size: 10px;
+    color: var(--gray-500); padding: 4px 0;
+  }
+  /* Stammdaten grid 1 col on mobile */
+  .stamm-list { grid-template-columns: 1fr 1fr; }
+  /* Modal full-screen on mobile */
+  .modal { max-width: 100%; border-radius: 12px 12px 0 0; position: fixed; bottom: 0; left: 0; right: 0; margin: 0; padding: 20px 16px 32px; }
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  /* Toast higher on mobile (above browser chrome) */
+  .toast { bottom: 32px; }
+  /* Config button smaller */
+  .config-btn { width: 32px; height: 32px; font-size: 14px; }
+  /* Auftrag popup full height */
+  #auftragPopupBack > div, #wartungsPopupBack > div {
+    max-height: 92vh; border-radius: 16px 16px 0 0;
+    position: fixed; bottom: 0; left: 0; right: 0;
+    max-width: 100%; width: 100%;
+  }
+}
+@media (max-width: 400px) {
+  .tab-btn { padding: 7px 7px; font-size: 11px; }
+  .stamm-list { grid-template-columns: 1fr; }
+}
+
 /* ── Monatsübersicht ── */
 .monat-grid {
   display: grid; grid-template-columns: repeat(7, 1fr);
@@ -402,9 +442,6 @@ body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(-
     <p style="font-size:11px;color:#9AA0A6;margin-bottom:14px;">Fine-grained Token mit <strong>Contents: Read & Write</strong> auf dieses Repo empfohlen.</p>
     <label style="display:block;font-size:12px;font-weight:600;color:#5F6368;margin-bottom:3px;">Dein Name (fuer Protokoll)</label>
     <input id="cfgName" placeholder="z.B. Christian Berthold" style="width:100%;border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;font-size:13px;margin-bottom:14px;box-sizing:border-box;" />
-    <label style="display:block;font-size:12px;font-weight:600;color:#5F6368;margin-bottom:3px;">Wartungsapp Repo (für Vormerkungs-Sync)</label>
-    <input id="cfgWartungsRepo" placeholder="z.B. Wartung (leer = kein Sync)" style="width:100%;border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;font-size:13px;margin-bottom:4px;box-sizing:border-box;" />
-    <p style="font-size:11px;color:#9AA0A6;margin-bottom:14px;">Repo-Name der Wartungsapp im gleichen GitHub-Account. Wenn eingetragen, wird beim Auswählen eines Wartungskunden automatisch dort eingetragen, wer hinfährt.</p>
     <div id="cfgError" style="display:none;background:#FFEBEE;color:#B71C1C;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px;border-left:3px solid #C62828;"></div>
     <div id="cfgBookmarkBox" style="display:none;background:#E8F5E9;border:1px solid #A5D6A7;border-radius:6px;padding:10px 12px;margin-bottom:12px;">
       <div style="font-size:11px;font-weight:600;color:#2E7D32;margin-bottom:5px;">🔖 Lesezeichen zum Wiederverwenden</div>
@@ -573,13 +610,28 @@ body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(-
       </div>
     </div>
     <div class="stamm-section">
-      <div class="stamm-header">🏗️ Projekte / Baustellen</div>
+      <div class="stamm-header">🏗️ Aufträge Starkstrom</div>
       <div class="stamm-body">
-        <ul class="stamm-list" id="listProjekte"></ul>
+        <div style="max-height:240px;overflow-y:auto;border:1px solid #DADCE0;border-radius:4px;margin-bottom:8px">
+          <table style="width:100%;border-collapse:collapse;font-size:12px" id="listAuftraegeStark"></table>
+        </div>
         <div class="add-row">
-          <input id="newProjNr" placeholder="Nr. (z.B. 750)" style="max-width:90px" onkeydown="if(event.key==='Enter')addProjekt()">
-          <input id="newProjBez" placeholder="Bezeichnung…" onkeydown="if(event.key==='Enter')addProjekt()">
-          <button class="add-btn" onclick="addProjekt()">+ Hinzufügen</button>
+          <input id="newAufStarkNr" placeholder="Nr. (z.B. 750)" style="max-width:90px" onkeydown="if(event.key==='Enter')addAuftrag('stark')">
+          <input id="newAufStarkBez" placeholder="Bezeichnung…" onkeydown="if(event.key==='Enter')addAuftrag('stark')">
+          <button class="add-btn" onclick="addAuftrag('stark')">+ Hinzufügen</button>
+        </div>
+      </div>
+    </div>
+    <div class="stamm-section">
+      <div class="stamm-header green">⚡ Aufträge Schwachstrom</div>
+      <div class="stamm-body">
+        <div style="max-height:240px;overflow-y:auto;border:1px solid #DADCE0;border-radius:4px;margin-bottom:8px">
+          <table style="width:100%;border-collapse:collapse;font-size:12px" id="listAuftraegeSchw"></table>
+        </div>
+        <div class="add-row">
+          <input id="newAufSchwNr" placeholder="Nr. (z.B. 750)" style="max-width:90px" onkeydown="if(event.key==='Enter')addAuftrag('schw')">
+          <input id="newAufSchwBez" placeholder="Bezeichnung…" onkeydown="if(event.key==='Enter')addAuftrag('schw')">
+          <button class="add-btn green" onclick="addAuftrag('schw')">+ Hinzufügen</button>
         </div>
       </div>
     </div>
@@ -631,7 +683,7 @@ body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(-
 // ═══════════════════════════════════════════════════════════════
 let CFG = { user:'', repo:'', token:'' };
 var BENUTZER_NAME = '';
-let STAMM = { maStark:[], maSchwach:[], projekte:[], wartungskunden:[] };
+let STAMM = { maStark:[], maSchwach:[], auftraegeStark:[], auftraegeSchw:[], wartungskunden:[] };
 let WP_DATA  = {};  // { "stark-2026-KW01": { "MA-tag-sub": "wert" } }
 let URL_DATA = {};  // { "2026-07": { "MA-tag": "U" } }
 let DIRTY = new Set(); // Keys mit ungespeicherten Änderungen (wp:key oder url:key)
@@ -712,7 +764,7 @@ async function init() {
   // Immer aus lokalem Cache laden — kein automatischer GitHub-Zugriff
   const cachedStamm = localStorage.getItem('wpStamm');
   if (cachedStamm) {
-    try { STAMM = JSON.parse(cachedStamm); } catch(e) {}
+    try { STAMM = migrateStamm(JSON.parse(cachedStamm)); } catch(e) {}
   } else {
     STAMM = getDefaultStamm();
   }
@@ -930,7 +982,7 @@ async function loadAll() {
     // Load Stammdaten
     const sd = await loadJSON('stammdaten.json');
     if (sd) {
-      STAMM = sd.content;
+      STAMM = migrateStamm(sd.content);
     } else {
       // First time: use defaults
       STAMM = getDefaultStamm();
@@ -953,13 +1005,23 @@ async function loadAll() {
   }
 }
 
+function migrateStamm(s) {
+  // Migration: altes projekte-Feld → auftraegeStark
+  if (s && s.projekte && !s.auftraegeStark) {
+    s.auftraegeStark = s.projekte.filter(p => p.bez !== 'Wartung' && p.bez !== 'Schulung' && p.bez !== 'Intern' && p.bez !== 'Urlaub' && p.bez !== 'Krank' && p.bez !== 'Arbeitszeitausgleich');
+    s.auftraegeSchw  = s.auftraegeSchw || [];
+    delete s.projekte;
+  }
+  if (!s.auftraegeStark) s.auftraegeStark = [];
+  if (!s.auftraegeSchw)  s.auftraegeSchw  = [];
+  return s;
+}
+
 function getDefaultStamm() {
   return {
     maStark: ['Ferhad Mohammadi','Heiko Tittel','Jens Wellach','Jo Hannes Bohnwagner','Martin Ruta','Paul Braungart','Qudrat Hamidi','Ronald Zöller','Steven Kilian','Tschechen 1','Tschechen 2','Anakin Schäfner','Andreas Krieg','Christian Berthold','Holger Krieg','Stephan Übensee','Michael Zöllner','Schäfer 1','Schäfer 2','Lenny Edmondson','SV Tech 1','SV Tech 2','Mario Schäufele','Ralf Schäufele'],
     maSchwach: [],
-    projekte: [
-      {nr:'Wartung',bez:'Wartung'},{nr:'Schulung',bez:'Schulung'},{nr:'Intern',bez:'Intern'},
-      {nr:'Urlaub',bez:'Urlaub'},{nr:'Krank',bez:'Krank'},{nr:'AZA',bez:'Arbeitszeitausgleich'},
+    auftraegeStark: [
       {nr:'P2023-0790',bez:'Kühndorf Kita Bau BMA'},{nr:'P2025-103',bez:'SM Gym Tausch Beleuchtung'},
       {nr:'441',bez:'Dreißigacker Winkhaus Instands BMA'},{nr:'455',bez:'Lengfurt BGHM TÜV Mängel'},
       {nr:'505',bez:'Barchfeld TH Instans RWA'},{nr:'1',bez:'Stadion Meiningen'},
@@ -982,7 +1044,8 @@ function getDefaultStamm() {
       {nr:'16',bez:'Unsleben KITA'},{nr:'17',bez:'Zella Mehlis GYM'},
       {nr:'18',bez:'SBBZ Zella Mehlis'},{nr:'19',bez:'SWSZ Zella Mehlis'},
       {nr:'20',bez:'BMA Kläranlage MGN'}
-    ]
+    ],
+    auftraegeSchw: []
   };
 }
 
@@ -1211,15 +1274,6 @@ function renderWochenplan(typ, kw, jahr, tableId) {
 function buildProjSelect(ma, d, s, key, val, disabled) {
   const maEnc = encodeURIComponent(ma);
   if (val && !disabled) {
-    const projSorted2 = [...STAMM.projekte].sort((a,b) => {
-      const aW = a.bez.toLowerCase().includes('wartung') ? 0 : 1;
-      const bW = b.bez.toLowerCase().includes('wartung') ? 0 : 1;
-      if (aW !== bW) return aW - bW;
-      return String(a.nr).localeCompare(String(b.nr), 'de', {numeric:true});
-    });
-    const opts = projSorted2.map(p =>
-      `<option value="${escHtml(p.bez)}" ${p.bez===val?'selected':''}>${escHtml(p.nr)}</option>`
-    ).join('');
     // Wartungs-Button statt eingebettetem Dropdown
     const isWartung = val === 'Wartung' || val.startsWith('Wartung – ');
     const wartungBtn = (isWartung && (STAMM.wartungskunden||[]).length > 0)
@@ -1241,16 +1295,6 @@ function buildProjSelect(ma, d, s, key, val, disabled) {
       + `${opts}</select>`
       + `</div>`;
   }
-  // Wartung nach oben, Rest alphabetisch nach Nr
-  const projSorted = [...STAMM.projekte].sort((a,b) => {
-    const aW = a.bez.toLowerCase().includes('wartung') ? 0 : 1;
-    const bW = b.bez.toLowerCase().includes('wartung') ? 0 : 1;
-    if (aW !== bW) return aW - bW;
-    return String(a.nr).localeCompare(String(b.nr), 'de', {numeric:true});
-  });
-  const opts = projSorted.map(p =>
-    `<option value="${escHtml(p.bez)}">${escHtml(p.nr)}</option>`
-  ).join('');
   const disAttr = disabled ? 'disabled' : '';
   return `<div class="proj-cell">`
     + `<select class="proj-select" ${disAttr}`
@@ -1440,6 +1484,8 @@ async function _pruefeWartungDuplikat(val, aktKey, aktMa, aktD, aktS) {
 function _projEintragen(sel, key, ma, d, s, val) {
   const td = sel ? sel.closest('td') : document.querySelector(`[data-key="${key}"][data-ma="${encodeURIComponent(ma)}"][data-d="${d}"][data-s="${s}"]`)?.closest('td');
   const isWartung = val && (val === 'Wartung' || val.startsWith('Wartung – '));
+  const isAufStark = val && val.startsWith('Auftrag S+ – ');
+  const isAufSchw  = val && val.startsWith('Auftrag S- – ');
 
   if (isWartung && (STAMM.wartungskunden||[]).length > 0) {
     if (!WP_DATA[key]) WP_DATA[key] = {};
@@ -1453,14 +1499,6 @@ function _projEintragen(sel, key, ma, d, s, val) {
     return;
   }
 
-  // Falls vorherige Zelle eine Wartung war → Vormerkung aufheben
-  var _prevVal=(WP_DATA[key]||{})[`${ma}-${d}-${s}`]||'';
-  if(_prevVal&&_prevVal.startsWith('Wartung – ')&&CFG&&CFG.wartungsRepo){
-    var _pp=_prevVal.replace(/^Wartung – /,'').split(' – ');
-    var _po=_pp.length>=2?_pp[0]:'';
-    var _pn=_pp.length>=2?_pp.slice(1).join(' – '):_pp[0];
-    wpVormerkLoeschen(key,ma,_po,_pn).catch(function(){});
-  }
   if (!WP_DATA[key]) WP_DATA[key] = {};
   if (val) WP_DATA[key][`${ma}-${d}-${s}`] = val;
   else { delete WP_DATA[key][`${ma}-${d}-${s}`]; delete WP_DATA[key][`${ma}-${d}-${s}-ok`]; }
@@ -1487,6 +1525,21 @@ async function onProjChange(sel) {
   if (sel.value === '__FREITEXT__') {
     sel.value = '';
     toggleFreitext(sel, key, sel.dataset.ma, d, s);
+    return;
+  }
+  if (sel.value === '__WARTUNG__') {
+    sel.value = '';
+    _projEintragen(sel, key, ma, d, s, 'Wartung');
+    return;
+  }
+  if (sel.value === '__AUF_STARK__') {
+    sel.value = '';
+    openAuftragPopup('stark', key, sel.dataset.ma, d, s);
+    return;
+  }
+  if (sel.value === '__AUF_SCHW__') {
+    sel.value = '';
+    openAuftragPopup('schw', key, sel.dataset.ma, d, s);
     return;
   }
   const val  = sel.value === '__DELETE__' ? '' : sel.value;
@@ -1651,28 +1704,38 @@ function renderStammdaten() {
   renderList('listMAStark', STAMM.maStark, 'removeMAStark');
   renderList('listMASchwach', STAMM.maSchwach, 'removeMASchwach');
 
-  // Projektliste als Tabelle, sortiert
-  const tblP = document.getElementById('listProjekte');
-  if (tblP) {
-    const sortierteProjekte = STAMM.projekte
-      .map((p,origIdx) => ({...p, origIdx}))
-      .sort((a,b) => {
-        const nA=parseFloat(a.nr), nB=parseFloat(b.nr);
-        if (!isNaN(nA)&&!isNaN(nB)) return nA-nB;
-        return String(a.nr).localeCompare(String(b.nr),'de');
-      });
-    tblP.innerHTML = `<tr style="background:#F1F3F4;font-weight:700;font-size:11px">
-      <td style="padding:4px 8px;width:90px;border-bottom:2px solid #DADCE0">Nummer</td>
+  // Auftragslisten
+  function renderAuftragTabelle(elId, liste, removeFn, moveFn, moveLabel, moveTitle) {
+    const tbl = document.getElementById(elId);
+    if (!tbl) return;
+    const sorted = (liste||[]).map((p,origIdx)=>({...p,origIdx})).sort((a,b)=>{
+      const nA=parseFloat(a.nr),nB=parseFloat(b.nr);
+      if(!isNaN(nA)&&!isNaN(nB)) return nA-nB;
+      return String(a.nr).localeCompare(String(b.nr),'de');
+    });
+    tbl.innerHTML=`<tr style="background:#F1F3F4;font-weight:700;font-size:11px">
+      <td style="padding:4px 8px;width:80px;border-bottom:2px solid #DADCE0">Nr.</td>
       <td style="padding:4px 8px;border-bottom:2px solid #DADCE0">Bezeichnung</td>
-      <td style="padding:4px 8px;width:32px;border-bottom:2px solid #DADCE0"></td>
-    </tr>` + sortierteProjekte.map(p =>
-      `<tr style="border-bottom:1px solid #F1F3F4">
-        <td style="padding:3px 8px;font-weight:700;color:#1F4E79">${p.nr}</td>
-        <td style="padding:3px 8px">${p.bez}</td>
-        <td style="text-align:center;padding:2px 4px"><button class="del-btn" onclick="removeProjekt(${p.origIdx})" title="Entfernen">✕</button></td>
-      </tr>`
-    ).join('');
+      <td style="padding:4px 8px;width:28px;border-bottom:2px solid #DADCE0" title="${moveTitle}">${moveLabel}</td>
+      <td style="padding:4px 8px;width:28px;border-bottom:2px solid #DADCE0"></td>
+    </tr>`+sorted.map(p=>`<tr style="border-bottom:1px solid #F1F3F4">
+      <td style="padding:3px 8px;font-weight:700;color:#1F4E79">${escHtml(p.nr)}</td>
+      <td style="padding:3px 8px">${escHtml(p.bez)}</td>
+      <td style="text-align:center;padding:2px 2px">
+        <button class="auftrag-move-btn" onclick="${moveFn}(${p.origIdx})" title="${moveTitle}"
+          style="background:none;border:1.5px solid #DADCE0;border-radius:4px;cursor:pointer;width:26px;height:26px;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;">${moveLabel}</button>
+      </td>
+      <td style="text-align:center;padding:2px 2px"><button class="del-btn" onclick="${removeFn}(${p.origIdx})" title="Entfernen" style="background:none;border:none;color:#9AA0A6;cursor:pointer;font-size:14px;padding:0 2px;">✕</button></td>
+    </tr>`).join('');
   }
+  renderAuftragTabelle('listAuftraegeStark', STAMM.auftraegeStark, 'removeAuftragStark', 'moveToSchw', '⚡', 'Nach Schwachstrom verschieben');
+  // prevent double call below
+  window._skipAufRender = true;
+  if (!window._skipAufRender) {
+    renderAuftragTabelle('listAuftraegeStark', STAMM.auftraegeStark, 'removeAuftragStark', 'moveToSchw', '⚡', 'Nach Schwachstrom verschieben');
+  }
+  window._skipAufRender = false;
+  renderAuftragTabelle('listAuftraegeSchw', STAMM.auftraegeSchw, 'removeAuftragSchw', 'moveToStark', '🏗️', 'Nach Starkstrom verschieben');
 
   // Wartungskunden
   const infoEl = document.getElementById('wartungskundenInfo');
@@ -1829,17 +1892,36 @@ function addMA(typ) {
 function removeMAStark(i) { STAMM.maStark.splice(i,1); STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten(); }
 function removeMASchwach(i) { STAMM.maSchwach.splice(i,1); STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten(); }
 
-function addProjekt() {
-  const nr = document.getElementById('newProjNr').value.trim();
-  const bez = document.getElementById('newProjBez').value.trim();
+function addAuftrag(typ) {
+  const nrId  = typ==='stark' ? 'newAufStarkNr'  : 'newAufSchwNr';
+  const bezId = typ==='stark' ? 'newAufStarkBez' : 'newAufSchwBez';
+  const nr  = document.getElementById(nrId).value.trim();
+  const bez = document.getElementById(bezId).value.trim();
   if (!bez) return;
-  STAMM.projekte.push({nr: nr||bez, bez});
-  document.getElementById('newProjNr').value='';
-  document.getElementById('newProjBez').value='';
+  const liste = typ==='stark' ? 'auftraegeStark' : 'auftraegeSchw';
+  if (!STAMM[liste]) STAMM[liste]=[];
+  STAMM[liste].push({nr: nr||bez, bez});
+  document.getElementById(nrId).value='';
+  document.getElementById(bezId).value='';
   STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator();
   renderStammdaten();
 }
-function removeProjekt(i) { STAMM.projekte.splice(i,1); STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten(); }
+function removeAuftragStark(i) { STAMM.auftraegeStark.splice(i,1); STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten(); }
+function removeAuftragSchw(i)  { STAMM.auftraegeSchw.splice(i,1);  STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten(); }
+function moveToSchw(i) {
+  if (!STAMM.auftraegeSchw) STAMM.auftraegeSchw=[];
+  const [entry] = STAMM.auftraegeStark.splice(i,1);
+  STAMM.auftraegeSchw.push(entry);
+  STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten();
+  showToast('Nach Schwachstrom verschoben: '+entry.bez,'success');
+}
+function moveToStark(i) {
+  if (!STAMM.auftraegeStark) STAMM.auftraegeStark=[];
+  const [entry] = STAMM.auftraegeSchw.splice(i,1);
+  STAMM.auftraegeStark.push(entry);
+  STAMM_DIRTY=true; DIRTY.add('stamm'); updateDirtyIndicator(); renderStammdaten();
+  showToast('Nach Starkstrom verschoben: '+entry.bez,'success');
+}
 
 async function saveStammdaten() {
   STAMM_DIRTY = true;
@@ -2059,7 +2141,7 @@ async function downloadData() {
     // Stammdaten
     const sd = await loadJSON('stammdaten.json');
     if (sd) {
-      STAMM = sd.content;
+      STAMM = migrateStamm(sd.content);
       localStorage.setItem('wpStamm', JSON.stringify(STAMM));
       renderStammdaten();
     }
@@ -2319,7 +2401,6 @@ function openConfig() {
     document.getElementById('cfgToken').value = CFG.token || '';
   }
   document.getElementById('cfgName').value = BENUTZER_NAME || '';
-  document.getElementById('cfgWartungsRepo').value = (CFG && CFG.wartungsRepo) || '';
   document.getElementById('cfgError').style.display = 'none';
   document.getElementById('settingsModalBack').style.display = 'flex';
 }
@@ -2342,8 +2423,7 @@ function initConfigListeners() {
       return;
     }
     // SOFORT synchron speichern
-    var wr = document.getElementById('cfgWartungsRepo').value.trim();
-    CFG = { user: u, repo: r, token: t, wartungsRepo: wr };
+    CFG = { user: u, repo: r, token: t };
     try { localStorage.setItem('wp_gh_config_v1', JSON.stringify(CFG)); } catch(e) {}
     try { localStorage.setItem('wp_gh_config_v2', JSON.stringify(CFG)); } catch(e) {}
     try { sessionStorage.setItem('wp_gh_config_v1', JSON.stringify(CFG)); } catch(e) {}
@@ -2386,89 +2466,7 @@ if ('serviceWorker' in navigator) {
 }
 
 
-// ── Vormerkungs-Sync zur Wartungsapp ─────────────────────────
-function wpSlugify(s){
-  return String(s||'').toLowerCase()
-    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
-    .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-}
-function wpKwToQi(kw){
-  var k=parseInt(kw,10)||1;
-  return Math.min(3,Math.floor((k-1)/13));
-}
-function wpKeyToYearKw(key){
-  // key = "stark-2026-KW01"
-  var parts=key.split('-');
-  var year=parts[1]||String(new Date().getFullYear());
-  var kw=parseInt((parts[2]||'KW1').replace(/\D/g,''),10)||1;
-  return {year,kw};
-}
-
-var _vormerkSha={};
-async function wpVormerkSetzen(key,maName,ort,name){
-  if(!CFG||!CFG.wartungsRepo||!CFG.user||!CFG.token)return;
-  var slug=wpSlugify(ort)+'-'+wpSlugify(name);
-  var {year,kw}=wpKeyToYearKw(key);
-  var qi=String(wpKwToQi(kw));
-  var branch='main';
-  var apiBase='https://api.github.com/repos/'+CFG.user+'/'+CFG.wartungsRepo+'/contents/';
-  var filePath='wartung/vorgemerkt.json';
-  var url=apiBase+filePath+'?ref='+branch+'&t='+Date.now();
-  // Lesen
-  var existingData={};var sha=null;
-  try{
-    var r=await fetch(url,{headers:{Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
-    if(r.ok){
-      var j=await r.json();
-      sha=j.sha;
-      existingData=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));
-    }
-  }catch(e){}
-  // Schreiben
-  if(!existingData[year])existingData[year]={};
-  if(!existingData[year][qi])existingData[year][qi]={};
-  existingData[year][qi][slug]=maName;
-  var body={message:'Vormerken: '+maName+' → '+name+' (Q'+(+qi+1)+' '+year+')',
-    content:btoa(unescape(encodeURIComponent(JSON.stringify(existingData,null,2)))),
-    branch:branch};
-  if(sha)body.sha=sha;
-  try{
-    await fetch(apiBase+filePath,{method:'PUT',headers:{Authorization:'Bearer '+CFG.token,
-      Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
-      body:JSON.stringify(body)});
-  }catch(e){}
-}
-
-async function wpVormerkLoeschen(key,maName,ort,name){
-  if(!CFG||!CFG.wartungsRepo||!CFG.user||!CFG.token)return;
-  var slug=wpSlugify(ort)+'-'+wpSlugify(name);
-  var {year,kw}=wpKeyToYearKw(key);
-  var qi=String(wpKwToQi(kw));
-  var branch='main';
-  var apiBase='https://api.github.com/repos/'+CFG.user+'/'+CFG.wartungsRepo+'/contents/';
-  var filePath='wartung/vorgemerkt.json';
-  var url=apiBase+filePath+'?ref='+branch+'&t='+Date.now();
-  var existingData={};var sha=null;
-  try{
-    var r=await fetch(url,{headers:{Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
-    if(r.ok){var j=await r.json();sha=j.sha;existingData=JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))));}
-  }catch(e){return;}
-  if(!sha)return;
-  // Nur löschen wenn dieser MA eingetragen ist
-  if(existingData[year]&&existingData[year][qi]&&existingData[year][qi][slug]===maName){
-    delete existingData[year][qi][slug];
-    var body={message:'Vormerken aufgehoben: '+maName+' → '+name,
-      content:btoa(unescape(encodeURIComponent(JSON.stringify(existingData,null,2)))),
-      branch:branch,sha:sha};
-    try{
-      await fetch(apiBase+filePath,{method:'PUT',headers:{Authorization:'Bearer '+CFG.token,
-        Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},
-        body:JSON.stringify(body)});
-    }catch(e){}
-  }
-}
-
-// Wartungskunden Popup ─────────────────────────────────────
+// ── Wartungskunden Popup ─────────────────────────────────────
 var _wpopKey, _wpopMa, _wpopD, _wpopS;
 
 function openWartungsPopup(key, ma, d, s) {
@@ -2551,19 +2549,77 @@ function _waehleWartungskundeEintragen(key, ma, d, s, val) {
   var _twk=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'];
   var _kwk=key.split('-')[2]||key;
   protEintrag('Eingetragen: '+_kwk+'/'+ma+'/'+_twk[d]+' A'+(+s+1)+': '+val);
-  // Vormerken in Wartungsapp: "Wartung – Ort – Name" → ort+name extrahieren
-  if(val&&val.startsWith('Wartung – ')&&CFG&&CFG.wartungsRepo){
-    var _parts=val.replace(/^Wartung – /,'').split(' – ');
-    var _ort=_parts.length>=2?_parts[0]:'';
-    var _name=_parts.length>=2?_parts.slice(1).join(' – '):_parts[0];
-    wpVormerkSetzen(key,ma,_ort,_name).catch(function(){});
-  }
   showToast('Lokal gespeichert – Upload-Button zum Hochladen', '');
+}
+
+// ── Auftrag Popup ─────────────────────────────────────
+var _apopTyp, _apopKey, _apopMa, _apopD, _apopS;
+
+function openAuftragPopup(typ, key, maEnc, d, s) {
+  _apopTyp = typ; _apopKey = key; _apopMa = decodeURIComponent(maEnc); _apopD = d; _apopS = s;
+  const isStark = typ === 'stark';
+  document.getElementById('auftragPopupTitel').textContent = isStark ? '🏗️ Starkstrom-Auftrag auswählen' : '⚡ Schwachstrom-Auftrag auswählen';
+  document.getElementById('auftragPopupBack').style.background = isStark ? 'rgba(0,0,0,0.5)' : 'rgba(0,0,0,0.5)';
+  document.getElementById('auftragPopupHeader').style.background = isStark ? '#1F4E79' : '#1E4620';
+  document.getElementById('auftragSuche').value = '';
+  filterAuftraege('');
+  document.getElementById('auftragPopupBack').style.display = 'flex';
+  document.getElementById('auftragSuche').focus();
+}
+
+function closeAuftragPopup() {
+  document.getElementById('auftragPopupBack').style.display = 'none';
+}
+
+function filterAuftraege(q) {
+  const liste = _apopTyp === 'stark' ? (STAMM.auftraegeStark||[]) : (STAMM.auftraegeSchw||[]);
+  const sorted = [...liste].sort((a,b)=>{
+    const nA=parseFloat(a.nr),nB=parseFloat(b.nr);
+    if(!isNaN(nA)&&!isNaN(nB)) return nA-nB;
+    return String(a.nr).localeCompare(String(b.nr),'de');
+  });
+  const ql = q.toLowerCase();
+  const filtered = q ? sorted.filter(p =>
+    p.bez.toLowerCase().includes(ql) || String(p.nr).toLowerCase().includes(ql)
+  ) : sorted;
+  const prefix = _apopTyp === 'stark' ? 'Auftrag S+ – ' : 'Auftrag S- – ';
+  const tbl = document.getElementById('auftragPopupListe');
+  tbl.innerHTML = `<tr style="background:#F1F3F4;font-weight:700;font-size:11px;position:sticky;top:0">
+    <td style="padding:4px 8px;width:70px;border-bottom:2px solid #DADCE0">Nr.</td>
+    <td style="padding:4px 8px;border-bottom:2px solid #DADCE0">Bezeichnung</td>
+  </tr>` + filtered.map(p =>
+    `<tr style="border-bottom:1px solid #F1F3F4;cursor:pointer" onclick="waehleAuftrag('${escHtml(prefix+p.nr+' '+p.bez)}')"
+      onmouseover="this.style.background='#E8F5E9'" onmouseout="this.style.background=''">
+      <td style="padding:5px 8px;font-weight:700;color:#1F4E79">${escHtml(p.nr)}</td>
+      <td style="padding:5px 8px">${escHtml(p.bez)}</td>
+    </tr>`
+  ).join('') + (filtered.length===0 ? '<tr><td colspan="2" style="padding:16px;text-align:center;color:#999">Keine Treffer</td></tr>' : '');
+}
+
+function waehleAuftrag(val) {
+  const key=_apopKey, ma=_apopMa, d=_apopD, s=_apopS;
+  closeAuftragPopup();
+  if (!WP_DATA[key]) WP_DATA[key]={};
+  WP_DATA[key][`${ma}-${d}-${s}`]=val;
+  const allTd=document.querySelectorAll('td.td-proj');
+  for (const td of allTd) {
+    const sel=td.querySelector('[data-key]');
+    if(sel&&sel.dataset.key===key&&decodeURIComponent(sel.dataset.ma)===ma&&parseInt(sel.dataset.d)===d&&parseInt(sel.dataset.s)===s){
+      td.innerHTML=buildProjSelect(ma,d,s,key,val,false);
+      td.closest('tr').style.height='auto';
+      break;
+    }
+  }
+  localStorage.setItem('wpCache_'+key,JSON.stringify(WP_DATA[key]));
+  _markCellDirty('wp:'+key,`${ma}-${d}-${s}`,val);
+  var _tw=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'];
+  protEintrag('Eingetragen: '+(key.split('-')[2]||key)+'/'+ma+'/'+_tw[d]+' A'+(+s+1)+': '+val);
+  showToast('Lokal gespeichert – Upload-Button zum Hochladen','');
 }
 
 // ESC schliesst Popup
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeWartungsPopup(); closeProtokollPopup(); }
+  if (e.key === 'Escape') { closeWartungsPopup(); closeAuftragPopup(); closeProtokollPopup(); }
   if (e.key === 'Enter' && !e.shiftKey && e.target && e.target.classList.contains('proj-freitext')) {
     e.preventDefault();
     e.target.blur();
@@ -2987,6 +3043,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Use event delegation for popup backdrop
   document.addEventListener('click', function(ev) {
     if (ev.target && ev.target.id === 'wartungsPopupBack') closeWartungsPopup();
+    if (ev.target && ev.target.id === 'auftragPopupBack') closeAuftragPopup();
     if (ev.target && ev.target.id === 'protokollPopupBack') closeProtokollPopup();
   });
   // Warnung beim Schließen/Neuladen wenn ungespeicherte Änderungen vorhanden
@@ -3019,6 +3076,27 @@ document.addEventListener('DOMContentLoaded', function() {
     </div>
     <div style="padding:8px 12px;border-top:1px solid #DADCE0;text-align:right;">
       <button onclick="closeWartungsPopup()" style="background:#F1F3F4;color:#5F6368;border:none;border-radius:6px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600;">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Auftrag Popup -->
+<div id="auftragPopupBack" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:white;border-radius:8px;width:100%;max-width:500px;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 4px 24px rgba(0,0,0,0.25);">
+    <div id="auftragPopupHeader" style="background:#1F4E79;color:white;padding:12px 16px;border-radius:8px 8px 0 0;display:flex;align-items:center;gap:8px;">
+      <span id="auftragPopupTitel" style="font-weight:700;font-size:14px;flex:1">Auftrag auswählen</span>
+      <button onclick="closeAuftragPopup()" style="background:rgba(255,255,255,0.2);border:none;color:white;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;">✕</button>
+    </div>
+    <div style="padding:10px 12px;border-bottom:1px solid #DADCE0;">
+      <input id="auftragSuche" type="text" placeholder="🔍 Suchen nach Nr. oder Bezeichnung…"
+        style="width:100%;border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;font-size:13px;box-sizing:border-box;"
+        oninput="filterAuftraege(this.value)">
+    </div>
+    <div style="overflow-y:auto;flex:1;">
+      <table style="width:100%;border-collapse:collapse;font-size:12px;" id="auftragPopupListe"></table>
+    </div>
+    <div style="padding:8px 12px;border-top:1px solid #DADCE0;text-align:right;">
+      <button onclick="closeAuftragPopup()" style="background:#F1F3F4;color:#5F6368;border:none;border-radius:6px;padding:7px 16px;cursor:pointer;font-size:13px;font-weight:600;">Abbrechen</button>
     </div>
   </div>
 </div>
