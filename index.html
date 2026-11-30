@@ -486,6 +486,9 @@ body { font-family: Arial, sans-serif; background: var(--gray-100); color: var(-
     <p style="font-size:11px;color:#9AA0A6;margin-bottom:14px;">Fine-grained Token mit <strong>Contents: Read & Write</strong> auf dieses Repo empfohlen.</p>
     <label style="display:block;font-size:12px;font-weight:600;color:#5F6368;margin-bottom:3px;">Dein Name (fuer Protokoll)</label>
     <input id="cfgName" placeholder="z.B. Christian Berthold" style="width:100%;border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;font-size:13px;margin-bottom:14px;box-sizing:border-box;" />
+    <label style="display:block;font-size:12px;font-weight:600;color:#5F6368;margin-bottom:3px;">Wartungsapp Repo (für „Wer fährt?"-Sync)</label>
+    <input id="cfgWartRepo" placeholder="z.B. Wartung" style="width:100%;border:1px solid #DADCE0;border-radius:6px;padding:7px 10px;font-size:13px;margin-bottom:4px;box-sizing:border-box;" />
+    <p style="font-size:11px;color:#9AA0A6;margin-bottom:14px;">Repository-Name der Wartungsapp im selben GitHub-Account. Leer lassen wenn kein Sync gewünscht.</p>
     <div id="cfgError" style="display:none;background:#FFEBEE;color:#B71C1C;padding:8px 12px;border-radius:6px;font-size:12px;margin-bottom:12px;border-left:3px solid #C62828;"></div>
     <div id="cfgBookmarkBox" style="display:none;background:#E8F5E9;border:1px solid #A5D6A7;border-radius:6px;padding:10px 12px;margin-bottom:12px;">
       <div style="font-size:11px;font-weight:600;color:#2E7D32;margin-bottom:5px;">🔖 Lesezeichen zum Wiederverwenden</div>
@@ -2451,6 +2454,7 @@ function openConfig() {
     document.getElementById('cfgToken').value = CFG.token || '';
   }
   document.getElementById('cfgName').value = BENUTZER_NAME || '';
+  try { document.getElementById('cfgWartRepo').value = localStorage.getItem('wp_wart_repo') || ''; } catch(e) {}
   document.getElementById('cfgError').style.display = 'none';
   document.getElementById('settingsModalBack').style.display = 'flex';
 }
@@ -2486,6 +2490,9 @@ function initConfigListeners() {
       BENUTZER_NAME = nameVal;
       try { localStorage.setItem('wp_user_name', nameVal); } catch(e) {}
     }
+    // Wartungsapp-Repo speichern
+    var wartRepo = document.getElementById('cfgWartRepo').value.trim();
+    try { if (wartRepo) localStorage.setItem('wp_wart_repo', wartRepo); else localStorage.removeItem('wp_wart_repo'); } catch(e) {}
     // Lesezeichen-Link anzeigen
     try {
       const bmUrl = _buildBookmarkUrl(u, r, t, nameVal);
@@ -2579,9 +2586,30 @@ async function waehleWartungskunde(name, ort) {
 // Schreibt den MA-Namen in vorgemerkt.json der Wartungsübersicht
 async function syncVorgemerkt(key, ma, kundeName, ortName) {
   try {
-    var wartCfg = null;
-    try { wartCfg = JSON.parse(localStorage.getItem('wart_gh_config_v1')); } catch(e) {}
-    if (!wartCfg || !wartCfg.owner || !wartCfg.repo || !wartCfg.token) return;
+    // Zuerst dedizierte Wartungsapp-Config versuchen, dann Fallback auf eigene Config
+    var owner, repo, token, branch;
+    try {
+      var wartCfg = JSON.parse(localStorage.getItem('wart_gh_config_v1'));
+      if (wartCfg && wartCfg.owner && wartCfg.repo && wartCfg.token) {
+        owner = wartCfg.owner; repo = wartCfg.repo; token = wartCfg.token;
+        branch = wartCfg.branch || 'main';
+      }
+    } catch(e) {}
+
+    // Fallback: eigene Config + konfigurierbares Wartungsapp-Repo
+    if (!owner) {
+      var wartRepo = '';
+      try { wartRepo = localStorage.getItem('wp_wart_repo') || ''; } catch(e) {}
+      if (!CFG.user || !CFG.token || !wartRepo) {
+        if (wartRepo === '' && CFG.user && CFG.token) {
+          // kein Repo konfiguriert → still ignorieren
+        } else {
+          showToast('⚠️ Wartungsapp-Repo nicht konfiguriert (Einstellungen → Wartungsapp Repo)', 'error');
+        }
+        return;
+      }
+      owner = CFG.user; repo = wartRepo; token = CFG.token; branch = 'main';
+    }
 
     var parts = key.split('-');
     var jahr = parseInt(parts[1]) || new Date().getFullYear();
@@ -2595,11 +2623,10 @@ async function syncVorgemerkt(key, ma, kundeName, ortName) {
     var slug = wkEntry && wkEntry.slug ? wkEntry.slug : wkSlug(ortName||'', kundeName||'');
     if (!slug) return;
 
-    var branch = wartCfg.branch || 'main';
-    var apiBase = `https://api.github.com/repos/${wartCfg.owner}/${wartCfg.repo}/contents/`;
+    var apiBase = 'https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
     var path = 'wartung/vorgemerkt.json';
     var headers = {
-      'Authorization': 'token '+wartCfg.token,
+      'Authorization': 'Bearer '+token,
       'Content-Type': 'application/json',
       'X-GitHub-Api-Version': '2022-11-28',
       'Accept': 'application/vnd.github+json'
@@ -2611,6 +2638,9 @@ async function syncVorgemerkt(key, ma, kundeName, ortName) {
       var d2 = await r.json();
       sha = d2.sha;
       try { vorgemerkt = JSON.parse(decodeURIComponent(escape(atob(d2.content.replace(/\n/g,''))))); } catch(e) {}
+    } else if (r.status !== 404) {
+      showToast('⚠️ Wartungsapp-Sync fehlgeschlagen ('+r.status+')', 'error');
+      return;
     }
 
     if (!vorgemerkt[String(jahr)]) vorgemerkt[String(jahr)] = {};
@@ -2627,9 +2657,15 @@ async function syncVorgemerkt(key, ma, kundeName, ortName) {
       branch: branch
     };
     if (sha) body.sha = sha;
-    await fetch(apiBase + path, {method:'PUT', headers, body: JSON.stringify(body)});
+    var putR = await fetch(apiBase + path, {method:'PUT', headers, body: JSON.stringify(body)});
+    if (putR.ok) {
+      showToast('📌 '+ma+' in Wartungsapp eingetragen', 'success');
+    } else {
+      showToast('⚠️ Wartungsapp-Sync fehlgeschlagen ('+putR.status+')', 'error');
+    }
   } catch(e) {
     console.warn('syncVorgemerkt fehlgeschlagen:', e);
+    showToast('⚠️ Wartungsapp-Sync fehlgeschlagen', 'error');
   }
 }
 
