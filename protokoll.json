@@ -1,5 +1,15 @@
 [
   {
+    "ts": "2026-11-30T06:39:21.699Z",
+    "name": "Christian Berthold",
+    "text": "Geloescht: KW49/Anakin Schäfner/Mittwoch A1"
+  },
+  {
+    "ts": "2026-11-30T06:39:18.553Z",
+    "name": "Christian Berthold",
+    "text": "Eingetragen: KW49/Anakin Schäfner/Mittwoch A1: Auftrag S+ – 15 Schleusingen AWO"
+  },
+  {
     "ts": "2026-11-27T10:00:26.378Z",
     "name": "Unbekannt",
     "text": "Kopiert: 936 von KW50/Jens Wellach/Donnerstag A1 → KW50/Steven Kilian/Donnerstag A1"
@@ -1388,35 +1398,5 @@
     "ts": "2026-11-16T19:08:54.308Z",
     "name": "Unbekannt",
     "text": "Wartung eingetragen: KW47/Guido Köhler/Mittwoch A1"
-  },
-  {
-    "ts": "2026-11-16T06:39:38.643Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW47/Holger Krieg/Dienstag A1: Wartung – Hausen-Roth – Rhön-Park-Hotel"
-  },
-  {
-    "ts": "2026-11-16T06:39:29.412Z",
-    "name": "Holger Krieg",
-    "text": "Wartung eingetragen: KW47/Holger Krieg/Dienstag A1"
-  },
-  {
-    "ts": "2026-11-16T06:39:05.658Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW47/Holger Krieg/Montag A1: Wartung – Heldburg – Regelschule"
-  },
-  {
-    "ts": "2026-11-16T06:38:48.917Z",
-    "name": "Holger Krieg",
-    "text": "Wartung eingetragen: KW47/Holger Krieg/Montag A1"
-  },
-  {
-    "ts": "2026-11-16T06:15:25.963Z",
-    "name": "Unbekannt",
-    "text": "Geloescht: KW47/Anakin Schäfner/Donnerstag A1"
-  },
-  {
-    "ts": "2026-11-16T06:15:22.668Z",
-    "name": "Unbekannt",
-    "text": "Geloescht: KW47/Anakin Schäfner/Donnerstag A2"
   }
 ]
