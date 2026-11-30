@@ -7,6 +7,19 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  @media screen and (orientation: landscape) and (max-width: 900px) {
+    .controls { top: 36px; }
+    .app-header { padding: 5px 10px; }
+    .app-header h1 { font-size: 13px; }
+    .tab-btn { padding: 5px 10px; font-size: 12px; }
+    .tabs { padding: 0 2px; }
+    .stamm-container { padding: 6px; }
+    .wp-container { padding: 4px; }
+    /* Mehr Platz für die Tabelle im Querformat */
+    .wp-container::after { display: none; }
+  }
+</style>
 <meta name="apple-mobile-web-app-title" content="Wochenplan">
 <title>Wochenplan – Elektro Krieg</title>
 <script>
@@ -18,7 +31,7 @@
     description: "Wochenplanung für Elektro Krieg Meiningen",
     start_url: "./",
     display: "standalone",
-    orientation: "portrait-primary",
+    orientation: "any",
     background_color: "#1F4E79",
     theme_color: "#1F4E79",
     icons: [
