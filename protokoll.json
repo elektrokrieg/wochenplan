@@ -1,5 +1,30 @@
 [
   {
+    "ts": "2026-12-03T14:54:53.787Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW49/Holger%20Krieg/Mittwoch A2: Wartung – Dreißigacker – August Winkhaus GmbH & Co. KG"
+  },
+  {
+    "ts": "2026-12-03T14:54:37.165Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW49/Holger Krieg/Donnerstag A1: Wartung – Meiningen – Haus Lebenswert"
+  },
+  {
+    "ts": "2026-12-03T14:54:07.143Z",
+    "name": "Holger Krieg",
+    "text": "Wartung eingetragen: KW49/Holger Krieg/Donnerstag A1"
+  },
+  {
+    "ts": "2026-12-03T14:53:55.679Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW49/Holger%20Krieg/Mittwoch A2: Wartung – Dreißigacker – August Winkhaus GmbH & Co. KG"
+  },
+  {
+    "ts": "2026-12-03T14:53:08.445Z",
+    "name": "Holger Krieg",
+    "text": "Wartung eingetragen: KW49/Holger Krieg/Mittwoch A2"
+  },
+  {
     "ts": "2026-12-03T11:25:02.472Z",
     "name": "Unbekannt",
     "text": "Eingetragen: KW50/Guido Köhler/Dienstag A1: Wartung – Jüchsen – Kulturhaus"
@@ -1273,20 +1298,5 @@
     "ts": "2026-11-20T09:23:23.991Z",
     "name": "Unbekannt",
     "text": "Eingetragen: KW48/Heiko Tittel/Donnerstag A1: RPH"
-  },
-  {
-    "ts": "2026-11-19T14:08:46.207Z",
-    "name": "Holger Krieg",
-    "text": "Termin-Bestätigung zurückgenommen: schwach-2026-KW48/Holger Krieg/4/0"
-  },
-  {
-    "ts": "2026-11-19T14:08:28.798Z",
-    "name": "Holger Krieg",
-    "text": "Termin bestätigt: schwach-2026-KW48/Holger Krieg/4/0"
-  },
-  {
-    "ts": "2026-11-19T14:08:18.687Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW48/Holger Krieg/Freitag A1: Urlaub"
   }
 ]
