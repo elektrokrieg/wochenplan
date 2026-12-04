@@ -1038,10 +1038,6 @@
       "bez": "Meiningen Henfling WC + UV"
     },
     {
-      "nr": "13",
-      "bez": "BBZ Mgn Schranke"
-    },
-    {
       "nr": "14",
       "bez": "BBZ Meiningen"
     },
@@ -1060,18 +1056,6 @@
     {
       "nr": "18",
       "bez": "SBBZ Zella Mehlis"
-    },
-    {
-      "nr": "20",
-      "bez": "BMA Kläranlage MGN"
-    },
-    {
-      "nr": "21",
-      "bez": "Volkshaus"
-    },
-    {
-      "nr": "22",
-      "bez": "AWO Meiningen"
     },
     {
       "nr": "23",
@@ -1110,10 +1094,6 @@
       "bez": "SM Gym Tausch Beleuchtung"
     },
     {
-      "nr": "SWSZ HV",
-      "bez": "SWSZ HV"
-    },
-    {
       "nr": "Firma",
       "bez": "Firma"
     },
@@ -1122,16 +1102,8 @@
       "bez": "nicht im Unternehmen"
     },
     {
-      "nr": "Rep.",
-      "bez": "Reparaturen"
-    },
-    {
       "nr": "8??",
       "bez": "Bad Langensalza"
-    },
-    {
-      "nr": "933",
-      "bez": "Wiemer Messung + PV"
     }
   ],
   "auftraegeSchw": [
@@ -1238,6 +1210,10 @@
     {
       "nr": "949",
       "bez": "Exdorf Kulturhaus Adapter Schlüsseldepot"
+    },
+    {
+      "nr": "Rep.",
+      "bez": "Reparaturen"
     }
   ]
 }
