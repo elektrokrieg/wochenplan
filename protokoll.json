@@ -1,5 +1,90 @@
 [
   {
+    "ts": "2026-12-04T09:36:29.446Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 1/Freitag A1 → KW50/SV Tech 2/Freitag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:27.909Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 1/Donnerstag A1 → KW50/SV Tech 1/Freitag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:26.582Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 2/Donnerstag A1 → KW50/SV Tech 1/Donnerstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:25.608Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 2/Mittwoch A1 → KW50/SV Tech 2/Donnerstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:23.711Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 1/Mittwoch A1 → KW50/SV Tech 2/Mittwoch A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:22.704Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 1/Dienstag A1 → KW50/SV Tech 1/Mittwoch A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:21.361Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/SV Tech 2/Dienstag A1 → KW50/SV Tech 1/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:19.411Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 15 Schleusingen AWO von KW50/Ferhad Mohammadi/Dienstag A1 → KW50/SV Tech 2/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:14.193Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 1 Stadion Meiningen von KW50/SV Tech 2/Dienstag A1 → KW50/SV Tech 1/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:12.962Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 1 Stadion Meiningen von KW50/SV Tech 2/Montag A1 → KW50/SV Tech 2/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:11.154Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 1 Stadion Meiningen von KW50/SV Tech 1/Montag A1 → KW50/SV Tech 2/Montag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:09.991Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – 1 Stadion Meiningen von KW50/Ferhad Mohammadi/Montag A1 → KW50/SV Tech 1/Montag A1"
+  },
+  {
+    "ts": "2026-12-04T09:36:01.390Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: PV-Opitz von KW50/Lenny Edmondson/Donnerstag A1 → KW50/Lenny Edmondson/Freitag A1"
+  },
+  {
+    "ts": "2026-12-04T09:35:57.643Z",
+    "name": "Unbekannt",
+    "text": "Freitext eingetragen: KW50/Lenny Edmondson/Donnerstag A1: PV-Opitz"
+  },
+  {
+    "ts": "2026-12-04T09:35:47.599Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – E-Check E-Check von KW50/Lenny Edmondson/Dienstag A1 → KW50/Lenny Edmondson/Mittwoch A1"
+  },
+  {
+    "ts": "2026-12-04T09:35:45.865Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Auftrag S+ – E-Check E-Check von KW50/Lenny Edmondson/Montag A1 → KW50/Lenny Edmondson/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-04T09:35:42.877Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW50/Lenny Edmondson/Montag A1: Auftrag S+ – E-Check E-Check"
+  },
+  {
     "ts": "2026-12-04T09:33:41.332Z",
     "name": "Unbekannt",
     "text": "Kopiert: Auftrag S+ – fehlend nicht im Unternehmen von KW50/Ralf Schäufele/Freitag A1 → KW50/Mario Schäufele/Freitag A1"
@@ -1218,10 +1303,5 @@
     "ts": "2026-11-20T09:37:42.912Z",
     "name": "Unbekannt",
     "text": "Eingetragen: KW48/Michael Zöllner/Montag A1: Intern"
-  },
-  {
-    "ts": "2026-11-20T09:35:20.839Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Heiko Tittel/Dienstag A1: Wiemer Messung + PV"
   }
 ]
