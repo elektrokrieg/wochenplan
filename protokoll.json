@@ -1,5 +1,30 @@
 [
   {
+    "ts": "2026-12-07T06:32:08.611Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW50/Anakin Schäfner/Montag A1: Wartung – Meiningen – Stadtarchiv"
+  },
+  {
+    "ts": "2026-12-07T06:32:01.526Z",
+    "name": "Unbekannt",
+    "text": "Wartung eingetragen: KW50/Anakin Schäfner/Montag A1"
+  },
+  {
+    "ts": "2026-12-07T06:31:28.231Z",
+    "name": "Unbekannt",
+    "text": "Geloescht: KW50/Termine/Freitag A1"
+  },
+  {
+    "ts": "2026-12-07T06:31:25.924Z",
+    "name": "Unbekannt",
+    "text": "Geloescht: KW50/Allgemein/Freitag A1"
+  },
+  {
+    "ts": "2026-12-07T06:30:54.848Z",
+    "name": "Unbekannt",
+    "text": "Kopiert: Wartung – Kaltensundheim – DRK Senioren WG \"an der Felda\" von KW50/Termine/Freitag A1 → KW50/Anakin Schäfner/Freitag A1"
+  },
+  {
     "ts": "2026-12-04T09:52:30.930Z",
     "name": "Unbekannt",
     "text": "Kopiert: Angermüller von KW50/Jens Wellach/Freitag A1 → KW50/Steven Kilian/Freitag A1"
@@ -1273,205 +1298,5 @@
     "ts": "2026-11-23T07:51:18.680Z",
     "name": "Unbekannt",
     "text": "Termin bestätigt: schwach-2026-KW48/Guido Köhler/0/1"
-  },
-  {
-    "ts": "2026-11-23T06:33:26.243Z",
-    "name": "Unbekannt",
-    "text": "Kopiert: Wartung – Meiningen – Integrative Kindertagesstätte von KW48/Holger Krieg/Montag A1 → KW48/Stephan Übensee/Montag A1"
-  },
-  {
-    "ts": "2026-11-23T06:33:18.064Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Anakin Schäfner/Montag A2: Wartung – Meiningen – Ausweichschule"
-  },
-  {
-    "ts": "2026-11-23T06:32:53.511Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW48/Anakin Schäfner/Montag A2"
-  },
-  {
-    "ts": "2026-11-23T06:30:27.730Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW49/Anakin Schäfner/Montag A2: Wartung – Meiningen – Berufsbildungszentrum"
-  },
-  {
-    "ts": "2026-11-23T06:28:49.833Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW49/Anakin Schäfner/Montag A2"
-  },
-  {
-    "ts": "2026-11-23T06:02:09.140Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW48/Holger Krieg/Dienstag A3: Wartung – Henneberg – Grundschule"
-  },
-  {
-    "ts": "2026-11-23T06:02:00.991Z",
-    "name": "Holger Krieg",
-    "text": "Wartung eingetragen: KW48/Holger Krieg/Dienstag A3"
-  },
-  {
-    "ts": "2026-11-23T06:01:56.198Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW48/Holger Krieg/Dienstag A1: Wartung – Bibra – Gemeinschaftsschule"
-  },
-  {
-    "ts": "2026-11-23T06:01:46.492Z",
-    "name": "Holger Krieg",
-    "text": "Wartung eingetragen: KW48/Holger Krieg/Dienstag A1"
-  },
-  {
-    "ts": "2026-11-22T11:16:39.178Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Guido Köhler/Montag A2: Wartung – Zella-Mehlis – Heinrich-Ehrhardt-Gymnasium"
-  },
-  {
-    "ts": "2026-11-22T11:16:29.526Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW48/Guido Köhler/Montag A2"
-  },
-  {
-    "ts": "2026-11-22T11:16:07.135Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Guido Köhler/Montag A2: Wartung – Zella-Mehlis – Heinrich-Ehrhardt-Gymnasium"
-  },
-  {
-    "ts": "2026-11-22T11:15:57.246Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW48/Guido Köhler/Montag A2"
-  },
-  {
-    "ts": "2026-11-20T10:30:16.699Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Guido Köhler/Donnerstag A1: Wartung – Nürnberg – BG Holz und Metall"
-  },
-  {
-    "ts": "2026-11-20T10:30:07.244Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW48/Guido Köhler/Donnerstag A1"
-  },
-  {
-    "ts": "2026-11-20T10:01:06.728Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Heiko Tittel/Freitag A1: Walldorf Technikgebäude"
-  },
-  {
-    "ts": "2026-11-20T10:00:53.311Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Heiko Tittel/Freitag A1: MGN Ev Gymnasium Sonnenschutz"
-  },
-  {
-    "ts": "2026-11-20T10:00:42.180Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Jens Wellach/Freitag A1: MGN Ev Gymnasium Sonnenschutz"
-  },
-  {
-    "ts": "2026-11-20T10:00:38.272Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Jens Wellach/Donnerstag A1: Reparaturen"
-  },
-  {
-    "ts": "2026-11-20T10:00:33.038Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Jens Wellach/Donnerstag A1: MGN Ev Gymnasium Sonnenschutz"
-  },
-  {
-    "ts": "2026-11-20T09:58:05.256Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 2/Freitag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:58:03.104Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 1/Freitag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:58:01.168Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 2/Donnerstag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:59.318Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 1/Donnerstag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:56.654Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 2/Mittwoch A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:54.712Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 1/Mittwoch A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:52.761Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 2/Dienstag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:50.931Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 1/Dienstag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:48.696Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 2/Montag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:46.416Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Tschechen 1/Montag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:39.861Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Ferhad Mohammadi/Freitag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:37.400Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Ferhad Mohammadi/Donnerstag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:34.888Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Ferhad Mohammadi/Mittwoch A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:31.777Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Ferhad Mohammadi/Dienstag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:28.289Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Ferhad Mohammadi/Montag A1: Schleusingen AWO"
-  },
-  {
-    "ts": "2026-11-20T09:57:24.538Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Qudrat Hamidi/Freitag A1: Walldorf Technikgebäude"
-  },
-  {
-    "ts": "2026-11-20T09:57:15.629Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Qudrat Hamidi/Donnerstag A1: Walldorf Technikgebäude"
-  },
-  {
-    "ts": "2026-11-20T09:57:12.456Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Qudrat Hamidi/Mittwoch A1: Walldorf Technikgebäude"
-  },
-  {
-    "ts": "2026-11-20T09:57:09.756Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Qudrat Hamidi/Dienstag A1: Walldorf Technikgebäude"
-  },
-  {
-    "ts": "2026-11-20T09:57:04.754Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Qudrat Hamidi/Montag A1: Walldorf Technikgebäude"
   }
 ]
