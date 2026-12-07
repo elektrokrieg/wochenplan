@@ -1,5 +1,15 @@
 [
   {
+    "ts": "2026-12-07T14:12:48.634Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW50/Guido Köhler/Mittwoch A1: Wartung – Bad Brückenau – Seniorenzentrum Waldenfels"
+  },
+  {
+    "ts": "2026-12-07T14:12:28.198Z",
+    "name": "Unbekannt",
+    "text": "Wartung eingetragen: KW50/Guido Köhler/Mittwoch A1"
+  },
+  {
     "ts": "2026-12-07T10:56:43.392Z",
     "name": "Holger Krieg",
     "text": "Eingetragen: KW51/Holger Krieg/Dienstag A1: Wartung – Hausen-Roth – Rhön-Park-Hotel"
@@ -1293,15 +1303,5 @@
     "ts": "2026-11-26T06:37:06.707Z",
     "name": "Stephan Übensee",
     "text": "Wartung eingetragen: KW49/Stephan Übensee/Dienstag A1"
-  },
-  {
-    "ts": "2026-11-23T13:42:30.513Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW48/Guido Köhler/Dienstag A1: Wartung – Hildburghausen – Gesundheitszentrum"
-  },
-  {
-    "ts": "2026-11-23T13:42:19.225Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW48/Guido Köhler/Dienstag A1"
   }
 ]
