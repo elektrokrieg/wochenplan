@@ -1,5 +1,65 @@
 [
   {
+    "ts": "2026-12-07T10:56:43.392Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW51/Holger Krieg/Dienstag A1: Wartung – Hausen-Roth – Rhön-Park-Hotel"
+  },
+  {
+    "ts": "2026-12-07T10:56:35.880Z",
+    "name": "Holger Krieg",
+    "text": "Wartung eingetragen: KW51/Holger Krieg/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-07T10:56:17.888Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW50/Stephan Übensee/Dienstag A1: Wartung – Schmalkalden – Evangelische Seniorenpflege \" Am Schloß \""
+  },
+  {
+    "ts": "2026-12-07T10:56:02.828Z",
+    "name": "Holger Krieg",
+    "text": "Wartung eingetragen: KW50/Stephan Übensee/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-07T10:55:47.703Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW50/Stephan Übensee/Montag A1: Wartung – Schmalkalden – Evangelische Seniorenpflege \" Am Schloß \""
+  },
+  {
+    "ts": "2026-12-07T10:55:24.264Z",
+    "name": "Holger Krieg",
+    "text": "Wartung eingetragen: KW50/Stephan Übensee/Montag A1"
+  },
+  {
+    "ts": "2026-12-07T10:55:18.721Z",
+    "name": "Holger Krieg",
+    "text": "Geloescht: KW50/Stephan Übensee/Mittwoch A1"
+  },
+  {
+    "ts": "2026-12-07T10:55:08.221Z",
+    "name": "Holger Krieg",
+    "text": "Termin-Bestätigung zurückgenommen: schwach-2026-KW50/Stephan Übensee/2/0"
+  },
+  {
+    "ts": "2026-12-07T10:54:59.695Z",
+    "name": "Holger Krieg",
+    "text": "Termin bestätigt: schwach-2026-KW50/Stephan Übensee/2/0"
+  },
+  {
+    "ts": "2026-12-07T10:54:31.834Z",
+    "name": "Holger Krieg",
+    "text": "Eingetragen: KW50/Holger Krieg/Dienstag A1: Wartung – Geisa – Schlossresidenz"
+  },
+  {
+    "ts": "2026-12-07T10:54:08.495Z",
+    "name": "Holger Krieg",
+    "text": "Wartung eingetragen: KW50/Holger Krieg/Dienstag A1"
+  },
+  {
+    "ts": "2026-12-07T10:54:04.390Z",
+    "name": "Holger Krieg",
+    "text": "Geloescht: KW50/Holger Krieg/Dienstag A1"
+  },
+  {
     "ts": "2026-12-07T06:32:08.611Z",
     "name": "Unbekannt",
     "text": "Eingetragen: KW50/Anakin Schäfner/Montag A1: Wartung – Meiningen – Stadtarchiv"
@@ -1243,65 +1303,5 @@
     "ts": "2026-11-23T13:42:19.225Z",
     "name": "Unbekannt",
     "text": "Wartung eingetragen: KW48/Guido Köhler/Dienstag A1"
-  },
-  {
-    "ts": "2026-11-23T08:06:06.059Z",
-    "name": "Christian Berthold",
-    "text": "Kopiert: Wartung – Hammelburg – Dr. Maria-Probst-Pflegeheim von KW48/Christian Berthold/Mittwoch A1 → KW48/Christian Berthold/Donnerstag A1"
-  },
-  {
-    "ts": "2026-11-23T08:05:59.219Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW48/Christian Berthold/Mittwoch A1: Wartung – Hammelburg – Dr. Maria-Probst-Pflegeheim"
-  },
-  {
-    "ts": "2026-11-23T08:05:55.699Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW48/Christian Berthold/Mittwoch A1"
-  },
-  {
-    "ts": "2026-11-23T08:00:14.881Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW48/Christian Berthold/Dienstag A1: Wartung – Hungen – Seniorenzentrum"
-  },
-  {
-    "ts": "2026-11-23T08:00:09.607Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW48/Christian Berthold/Dienstag A1"
-  },
-  {
-    "ts": "2026-11-23T07:58:18.046Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW48/Christian Berthold/Montag A2: Wartung – Meiningen – AWO Kindergarten Max und Moritz"
-  },
-  {
-    "ts": "2026-11-23T07:58:08.262Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW48/Christian Berthold/Montag A2"
-  },
-  {
-    "ts": "2026-11-23T07:57:57.614Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW48/Christian Berthold/Montag A1: Wartung – Meiningen – Landratsamt Haus 4"
-  },
-  {
-    "ts": "2026-11-23T07:57:49.623Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW48/Christian Berthold/Montag A1"
-  },
-  {
-    "ts": "2026-11-23T07:51:42.464Z",
-    "name": "Unbekannt",
-    "text": "Geloescht: KW48/Guido Köhler/Montag A2"
-  },
-  {
-    "ts": "2026-11-23T07:51:34.586Z",
-    "name": "Unbekannt",
-    "text": "Termin-Bestätigung zurückgenommen: schwach-2026-KW48/Guido Köhler/0/1"
-  },
-  {
-    "ts": "2026-11-23T07:51:18.680Z",
-    "name": "Unbekannt",
-    "text": "Termin bestätigt: schwach-2026-KW48/Guido Köhler/0/1"
   }
 ]
