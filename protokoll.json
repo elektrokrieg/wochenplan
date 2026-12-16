@@ -1,5 +1,25 @@
 [
   {
+    "ts": "2026-12-16T12:10:10.016Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW02/Guido Köhler/Freitag A1: Wartung – Mengersgereuth-Hämmern – Senioren WG  \"An den Mühlwiesen\""
+  },
+  {
+    "ts": "2026-12-16T12:09:58.887Z",
+    "name": "Unbekannt",
+    "text": "Wartung eingetragen: KW02/Guido Köhler/Freitag A1"
+  },
+  {
+    "ts": "2026-12-16T12:09:20.146Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW02/Guido Köhler/Freitag A1: Wartung – Mengersgereuth-Hämmern – Senioren WG  \"An den Mühlwiesen\""
+  },
+  {
+    "ts": "2026-12-16T12:08:54.731Z",
+    "name": "Unbekannt",
+    "text": "Wartung eingetragen: KW02/Guido Köhler/Freitag A1"
+  },
+  {
     "ts": "2026-12-14T09:06:25.833Z",
     "name": "Christian Berthold",
     "text": "Verschoben: Wartung – Waldheim – Alloheim Senioren-Residenzen \"An der Schillerhöhe\" von KW51/Andreas Krieg/Montag A2 → KW51/Andreas Krieg/Dienstag A1"
@@ -978,75 +998,5 @@
     "ts": "2026-12-03T11:24:50.233Z",
     "name": "Unbekannt",
     "text": "Wartung eingetragen: KW50/Guido Köhler/Dienstag A1"
-  },
-  {
-    "ts": "2026-11-30T10:45:40.531Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW49/Anakin Schäfner/Montag A2: Wartung – Meiningen – Henfling-Gymnasium"
-  },
-  {
-    "ts": "2026-11-30T10:45:35.294Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW49/Anakin Schäfner/Montag A2"
-  },
-  {
-    "ts": "2026-11-30T10:45:32.217Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW49/Anakin Schäfner/Montag A1: Wartung – Meiningen – Kaufmännische Berufschule"
-  },
-  {
-    "ts": "2026-11-30T10:45:14.476Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW49/Anakin Schäfner/Montag A1"
-  },
-  {
-    "ts": "2026-11-30T10:45:05.127Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW49/Christian Berthold/Montag A3: Wartung – Dreißigacker – DRK Seniorenpflegeheim \"Am Hölzlein\""
-  },
-  {
-    "ts": "2026-11-30T10:44:56.524Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW49/Christian Berthold/Montag A3"
-  },
-  {
-    "ts": "2026-11-30T10:44:53.114Z",
-    "name": "Christian Berthold",
-    "text": "Freitext eingetragen: KW49/Christian Berthold/Montag A2: Störung Dreißigacker Pflegeheim Telefon + Schwesternruf"
-  },
-  {
-    "ts": "2026-11-30T10:44:30.365Z",
-    "name": "Christian Berthold",
-    "text": "Freitext eingetragen: KW49/Christian Berthold/Montag A1: Störung Winkhaus"
-  },
-  {
-    "ts": "2026-11-30T10:44:18.189Z",
-    "name": "Christian Berthold",
-    "text": "Geloescht: KW49/Christian Berthold/Montag A1"
-  },
-  {
-    "ts": "2026-11-30T10:12:21.042Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW49/Christian Berthold/Montag A1: Wartung – Dreißigacker – August Winkhaus GmbH & Co. KG"
-  },
-  {
-    "ts": "2026-11-30T10:12:15.557Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW49/Christian Berthold/Montag A1"
-  },
-  {
-    "ts": "2026-11-30T10:00:11.023Z",
-    "name": "Christian Berthold",
-    "text": "Geloescht: KW49/Christian Berthold/Montag A1"
-  },
-  {
-    "ts": "2026-11-30T09:18:03.078Z",
-    "name": "Christian Berthold",
-    "text": "Eingetragen: KW49/Christian Berthold/Montag A1: Wartung – Dreißigacker – August Winkhaus GmbH & Co. KG"
-  },
-  {
-    "ts": "2026-11-30T09:17:47.723Z",
-    "name": "Christian Berthold",
-    "text": "Wartung eingetragen: KW49/Christian Berthold/Montag A1"
   }
 ]
