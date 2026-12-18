@@ -1,5 +1,35 @@
 [
   {
+    "ts": "2026-12-18T08:20:22.710Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW02/Guido Köhler/Freitag A1: Wartung – Steinach – Seniorenzentrum"
+  },
+  {
+    "ts": "2026-12-18T08:20:10.926Z",
+    "name": "Unbekannt",
+    "text": "Wartung eingetragen: KW02/Guido Köhler/Freitag A1"
+  },
+  {
+    "ts": "2026-12-18T08:20:04.465Z",
+    "name": "Unbekannt",
+    "text": "Geloescht: KW02/Guido Köhler/Freitag A1"
+  },
+  {
+    "ts": "2026-12-18T08:19:46.257Z",
+    "name": "Unbekannt",
+    "text": "Eingetragen: KW02/Guido Köhler/Freitag A1: Wartung – Steinach – Seniorenzentrum"
+  },
+  {
+    "ts": "2026-12-18T08:19:30.949Z",
+    "name": "Unbekannt",
+    "text": "Wartung eingetragen: KW02/Guido Köhler/Freitag A1"
+  },
+  {
+    "ts": "2026-12-18T08:19:24.328Z",
+    "name": "Unbekannt",
+    "text": "Geloescht: KW02/Guido Köhler/Freitag A1"
+  },
+  {
     "ts": "2026-12-16T12:10:10.016Z",
     "name": "Unbekannt",
     "text": "Eingetragen: KW02/Guido Köhler/Freitag A1: Wartung – Mengersgereuth-Hämmern – Senioren WG  \"An den Mühlwiesen\""
@@ -963,40 +993,5 @@
     "ts": "2026-12-04T09:28:00.306Z",
     "name": "Unbekannt",
     "text": "Eingetragen: KW50/Ferhad Mohammadi/Montag A1: Auftrag S+ – 1 Stadion Meiningen"
-  },
-  {
-    "ts": "2026-12-03T14:54:53.787Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW49/Holger%20Krieg/Mittwoch A2: Wartung – Dreißigacker – August Winkhaus GmbH & Co. KG"
-  },
-  {
-    "ts": "2026-12-03T14:54:37.165Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW49/Holger Krieg/Donnerstag A1: Wartung – Meiningen – Haus Lebenswert"
-  },
-  {
-    "ts": "2026-12-03T14:54:07.143Z",
-    "name": "Holger Krieg",
-    "text": "Wartung eingetragen: KW49/Holger Krieg/Donnerstag A1"
-  },
-  {
-    "ts": "2026-12-03T14:53:55.679Z",
-    "name": "Holger Krieg",
-    "text": "Eingetragen: KW49/Holger%20Krieg/Mittwoch A2: Wartung – Dreißigacker – August Winkhaus GmbH & Co. KG"
-  },
-  {
-    "ts": "2026-12-03T14:53:08.445Z",
-    "name": "Holger Krieg",
-    "text": "Wartung eingetragen: KW49/Holger Krieg/Mittwoch A2"
-  },
-  {
-    "ts": "2026-12-03T11:25:02.472Z",
-    "name": "Unbekannt",
-    "text": "Eingetragen: KW50/Guido Köhler/Dienstag A1: Wartung – Jüchsen – Kulturhaus"
-  },
-  {
-    "ts": "2026-12-03T11:24:50.233Z",
-    "name": "Unbekannt",
-    "text": "Wartung eingetragen: KW50/Guido Köhler/Dienstag A1"
   }
 ]
